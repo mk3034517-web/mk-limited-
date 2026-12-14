@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MK Limited - Custom AI Video Creation & Digital Solutions Portal.">
+  <title>MK Limited — Custom Video Studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    /* --- LOGIN SECTION --- */
+    #login-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      padding: 40px 30px;
+      border-radius: 14px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .brand-logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1e3a8a;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 28px;
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .google-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .google-icon {
+      font-weight: 800;
+      font-size: 18px;
+      color: #2563eb;
+    }
+
+    /* --- WELCOME & VIDEO STUDIO SECTION --- */
+    #welcome-section {
+      display: none;
+      background: #f8fafc;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    .logout-btn {
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.92;
+    }
+
+    .studio-container {
+      max-width: 650px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .studio-card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .studio-card h3 {
+      color: #1e3a8a;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .studio-card p {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .form-group textarea {
+      height: 110px;
+      resize: vertical;
+    }
+
+    .generate-btn {
+      width: 100%;
+      padding: 13px;
+      background: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .generate-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #1e3a8a;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STEP 1: GOOGLE LOGIN PAGE -->
+  <div id="login-section">
+    <div class="login-card">
+      <div class="brand-logo">MK LIMITED</div>
+      <p class="subtitle">Continue with your Google account to create your custom video</p>
+
+      <button class="google-btn" onclick="openWelcome()">
+        <span class="google-icon">G</span> Continue with Google
+      </button>
+    </div>
+  </div>
+
+  <!-- STEP 2: WELCOME & CUSTOM VIDEO GENERATOR -->
+  <div id="welcome-section">
+    <header>
+      <h2>MK LIMITED</h2>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <section class="hero">
+      <h1>Welcome to MK Limited Video Studio</h1>
+      <p>Apni pasand ka video idea likhein — hum aapke liye waisa hi video taiyar karke denge.</p>
+    </section>
+
+    <div class="studio-container">
+      <div class="studio-card">
+        <h3>Apna Video Describe Karein</h3>
+        <p>Batayein ki aapko kaisa video chahiye (story, animation, reel, ya business promo).</p>
+
+        <form onsubmit="submitVideoRequest(event)">
+          <div class="form-group">
+            <label>Aapka Naam</label>
+            <input type="text" id="clientName" placeholder="Apna naam likhein" required>
+          </div>
+
+          <div class="form-group">
+            <label>Video Style Chunein</label>
+            <select id="videoStyle">
+              <option value="3D Cartoon / Animation">3D Cartoon / Animation</option>
+              <option value="Instagram Reel / YouTube Short">Instagram Reel / YouTube Short</option>
+              <option value="Business / Product Promo">Business / Product Promo</option>
+              <option value="Cinematic Story Video">Cinematic Story Video</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Video Mein Kya Dikhana Hai? (Full Details)</label>
+            <textarea id="videoPrompt" placeholder="Jaise: Ek chhota sa aam (mango) baat kar raha ho aur hasi-mazak kar raha ho..." required></textarea>
+          </div>
+
+          <button type="submit" class="generate-btn">Video Request Bhejein</button>
+        </form>
+
+        <div class="status-box" id="statusBox"></div>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2026 MK Limited. All Rights Reserved.
+    </footer>
+  </div>
+
+  <script>
+    function openWelcome() {
+      document.getElementById('login-section').style.display = 'none';
+      document.getElementById('welcome-section').style.display = 'block';
+    }
+
+    function logout() {
+      document.getElementById('welcome-section').style.display = 'none';
+      document.getElementById('login-section').style.display = 'flex';
+    }
+
+    function submitVideoRequest(event) {
+      event.preventDefault();
+      const name = document.getElementById('clientName').value;
+      const style = document.getElementById('videoStyle').value;
+      const prompt = document.getElementById('videoPrompt').value;
+
+      const statusBox = document.getElementById('statusBox');
+      statusBox.style.display = 'block';
+      statusBox.innerHTML =
+        '<strong>Dhanyavaad, ' + name + '!</strong><br>' +
+        'Aapki video request receive ho gayi hai.<br>' +
+        '<b>Style:</b> ' + style + '<br>' +
+        '<b>Details:</b> ' + prompt + '<br><br>' +
+        'MK Limited team jald hi aapka video bana kar taiyar karegi.';
+    }
+  </script>
+
+</body>
+</html>
